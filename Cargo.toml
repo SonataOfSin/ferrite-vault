@@ -1,0 +1,11 @@
+[package]
+name = "ferrite-vault"
+version = "0.1.0"
+edition = "2021"
+authors = ["Nika Chigladze"]
+license = "MIT"
+description = "Authenticated file encryption vault in Rust implementing RFC 8439 ChaCha20-Poly1305 AEAD and PBKDF2-HMAC-SHA256"
+
+[[bin]]
+name = "ferrite-vault"
+path = "src/main.rs"
