@@ -1,6 +1,28 @@
 # ferrite-vault
 
+[![CI](https://github.com/SonataOfSin/ferrite-vault/actions/workflows/ci.yml/badge.svg)](https://github.com/SonataOfSin/ferrite-vault/actions/workflows/ci.yml)
+![Rust](https://img.shields.io/badge/Rust-RFC%208439-393332?style=flat-square&logo=rust)
+![License: MIT](https://img.shields.io/badge/License-MIT-454145?style=flat-square)
+
 Authenticated file encryption CLI in Rust implementing FIPS 180-4 SHA-256, RFC 2104 HMAC-SHA256, RFC 8018 PBKDF2-HMAC-SHA256, and RFC 8439 ChaCha20-Poly1305 AEAD from specification. I built this for applied cryptography practice: implementing limb reduction modulo $2^{130} - 5$, constant-time tag verification, header-bound Associated Data (AAD), and stack zeroization on key drop.
+
+```mermaid
+flowchart LR
+  P["Passphrase (env / stdin)"] --> K["PBKDF2-HMAC-SHA256"]
+  S["16B OS Salt"] --> K
+  H["41B Header (Magic + Ver + Iter + Salt + Nonce)"] --> A["Poly1305 AAD Authenticator"]
+  K --> C["ChaCha20 Stream + Poly1305 Tag"]
+  C --> A
+  A --> V["Constant-Time Verify Before Decrypt"]
+```
+
+## Sample verification (`cargo run -- verify-vectors`)
+
+```text
+FIPS 180-4 SHA-256 vector          : OK
+RFC 8439 ChaCha20-Poly1305 AEAD    : OK (tag 1ae10b594f09e26a7e902ecbd0600691)
+Container header AAD tamper check  : OK (rejected modified header before decrypt)
+```
 
 ## Usage
 
